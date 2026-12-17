@@ -1,0 +1,682 @@
+:root {
+  --paper: #f7f7f3;
+  --ink: #141410;
+  --earth: #292823;
+  --bone: #eeeadd;
+  --gold: #c8a45f;
+}
+
+.explorer-app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  isolation: isolate;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.explorer-header {
+  position: fixed;
+  z-index: 80;
+  top: 28px;
+  left: 36px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .2em;
+}
+
+.explorer-header button {
+  padding: 5px 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font-size: 9px;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+
+.surface-title {
+  position: fixed;
+  z-index: 30;
+  top: 126px;
+  left: 50%;
+  width: min(760px, 86vw);
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.surface-title small {
+  color: rgba(18, 18, 15, .43);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .27em;
+}
+
+.surface-title h1 {
+  margin: 21px 0 0;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 400;
+  letter-spacing: -.04em;
+  line-height: 1.06;
+}
+
+.surface-title p {
+  margin: 12px 0 0;
+  color: rgba(18, 18, 15, .48);
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: 18px;
+}
+
+.entry-portal {
+  position: fixed;
+  z-index: 60;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(18, 18, 15, .08);
+  box-shadow: 0 28px 82px rgba(20, 20, 16, .1), inset 0 1px rgba(255, 255, 255, .54);
+  will-change: width, height, border-radius, background-color;
+}
+
+.entry-portal.is-diving {
+  pointer-events: none;
+  box-shadow: inset 0 0 160px rgba(16, 16, 13, .32);
+}
+
+.entry-input-row,
+.entry-aperture-rings {
+  position: absolute;
+  inset: 0;
+}
+
+.entry-input-row {
+  display: flex;
+  align-items: center;
+  padding: 13px 13px 13px 22px;
+}
+
+.entry-input-row textarea {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 10px 12px 7px 1px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  color: #171713;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.entry-input-row textarea::placeholder {
+  color: rgba(18, 18, 15, .34);
+}
+
+.entry-input-row button {
+  height: 50px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 15px;
+  color: #f5f2e9;
+  background: #171714;
+  cursor: pointer;
+}
+
+.entry-input-row button span {
+  margin-left: 7px;
+}
+
+.entry-aperture-rings {
+  pointer-events: none;
+}
+
+.entry-aperture-rings span,
+.entry-aperture-rings i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(238, 233, 218, .45);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.entry-aperture-rings span:first-child {
+  width: 58%;
+  height: 76%;
+  box-shadow: 0 0 44px rgba(231, 221, 198, .08), inset 0 0 30px rgba(0, 0, 0, .3);
+}
+
+.entry-aperture-rings span:nth-child(2) {
+  width: 72%;
+  height: 88%;
+  border-color: rgba(238, 233, 218, .18);
+}
+
+.entry-aperture-rings i {
+  width: 6px;
+  height: 6px;
+  border-color: rgba(218, 184, 112, .8);
+  background: var(--gold);
+  box-shadow: 0 0 18px rgba(218, 184, 112, .72);
+}
+
+.world-viewport {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  overflow: clip;
+  color: var(--bone);
+  background: #1b1b18;
+  cursor: grab;
+  touch-action: none;
+}
+
+.explorer-app.is-dragging .world-viewport {
+  cursor: grabbing;
+}
+
+.world-camera-v2,
+.world-look {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2400px;
+  height: 3000px;
+  will-change: transform;
+}
+
+.world-artwork,
+.route-layer {
+  position: absolute;
+  inset: 0;
+  width: 2400px;
+  height: 3000px;
+}
+
+.world-artwork {
+  z-index: 0;
+}
+
+.world-strata path {
+  fill: rgba(28, 28, 24, .34);
+  stroke: rgba(237, 232, 218, .025);
+  stroke-width: 1;
+}
+
+.world-strata path:nth-child(2n) {
+  fill: rgba(78, 74, 66, .18);
+}
+
+.world-caverns path {
+  fill: rgba(85, 80, 70, .075);
+  stroke: rgba(236, 231, 216, .1);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.fossil-traces path {
+  fill: none;
+  stroke: rgba(236, 231, 216, .105);
+  stroke-width: .8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.fossil-traces path:nth-child(2n) {
+  stroke-dasharray: 1 12;
+  opacity: .62;
+}
+
+.world-dust circle {
+  fill: rgba(238, 234, 221, .18);
+}
+
+.route-layer {
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.explore-route {
+  fill: none;
+  stroke: rgba(242, 238, 226, .9);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.explore-route--gold {
+  stroke: var(--gold);
+  stroke-width: 2;
+}
+
+.explore-route--halo {
+  stroke-width: 22;
+  filter: url(#route-gold-glow);
+}
+
+.travel-pulse {
+  fill: #e5c985;
+  filter: drop-shadow(0 0 8px rgba(226, 189, 108, .95));
+}
+
+.root-inscription,
+.chamber-inscription,
+.final-inscription,
+.route-portal {
+  position: absolute;
+  z-index: 8;
+}
+
+.root-inscription {
+  width: min(560px, 74vw);
+  padding: 36px 28px 54px;
+  text-align: center;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, .7);
+  background: radial-gradient(ellipse, rgba(31, 30, 26, .6), rgba(31, 30, 26, .12) 55%, transparent 74%);
+  pointer-events: none;
+}
+
+.root-inscription span,
+.chamber-inscription small,
+.final-inscription small {
+  color: rgba(239, 235, 223, .44);
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: .2em;
+}
+
+.root-inscription p {
+  margin: 14px 0 0;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: clamp(19px, 2vw, 27px);
+  line-height: 1.46;
+}
+
+.root-inscription i {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border: 1px solid rgba(239, 235, 223, .62);
+  background: #34322d;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.route-portal {
+  width: 250px;
+  min-height: 132px;
+  padding: 16px 18px 16px 72px;
+  border: 0;
+  color: rgba(241, 237, 225, .92);
+  background: transparent;
+  text-align: left;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .7);
+  cursor: pointer;
+}
+
+.route-portal:disabled {
+  cursor: default;
+}
+
+.portal-aperture {
+  position: absolute;
+  top: 50%;
+  left: 29px;
+  width: 52px;
+  height: 76px;
+  border: 1px solid rgba(239, 235, 223, .34);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(12, 12, 10, .82), rgba(35, 33, 28, .34) 58%, transparent 70%);
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, .7);
+  transform: translate(-50%, -50%) rotate(-8deg);
+  transition: border-color .4s ease, box-shadow .5s ease, transform .6s cubic-bezier(.18,.72,.16,1);
+}
+
+.portal-aperture i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.route-portal:not(:disabled):hover .portal-aperture,
+.route-portal:not(:disabled):focus-visible .portal-aperture {
+  border-color: rgba(245, 240, 225, .76);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, .85), 0 0 28px rgba(235, 229, 211, .12);
+  transform: translate(-50%, -50%) rotate(3deg) scale(1.08);
+}
+
+.route-portal:focus-visible {
+  outline: 1px solid rgba(239, 235, 223, .42);
+  outline-offset: 6px;
+}
+
+.portal-copy,
+.portal-copy small,
+.portal-copy strong,
+.portal-copy span,
+.portal-copy em {
+  display: block;
+}
+
+.portal-copy small {
+  margin-bottom: 8px;
+  color: rgba(239, 235, 223, .42);
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: .16em;
+}
+
+.portal-copy strong {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.portal-copy > span {
+  margin-top: 6px;
+  color: rgba(239, 235, 223, .62);
+  font-size: 10px;
+  line-height: 1.52;
+}
+
+.portal-copy em {
+  width: fit-content;
+  margin-top: 9px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(239, 235, 223, .18);
+  color: rgba(239, 235, 223, .5);
+  font-size: 8px;
+  font-style: normal;
+  font-weight: 650;
+  letter-spacing: .12em;
+}
+
+.route-portal.is-selected {
+  color: #ead7aa;
+}
+
+.route-portal.is-selected .portal-aperture {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, .9), 0 0 32px rgba(198, 161, 88, .28);
+}
+
+.chamber-inscription {
+  width: min(520px, 72vw);
+  min-height: 178px;
+  padding: 30px 38px;
+  color: #efe9d8;
+  text-align: center;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .76);
+  background: radial-gradient(ellipse, rgba(25, 24, 20, .74), rgba(25, 24, 20, .2) 58%, transparent 76%);
+  pointer-events: none;
+}
+
+.chamber-inscription h2 {
+  margin: 12px 0 8px;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 400;
+}
+
+.chamber-inscription p {
+  margin: 0 auto;
+  max-width: 450px;
+  color: rgba(239, 234, 218, .74);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.chamber-inscription > span {
+  display: block;
+  margin-top: 14px;
+  color: rgba(239, 234, 218, .48);
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+
+.final-inscription {
+  width: min(620px, 78vw);
+  padding: 42px 46px;
+  color: #f0eadb;
+  text-align: center;
+  text-shadow: 0 2px 26px rgba(0, 0, 0, .8);
+  background: radial-gradient(ellipse, rgba(67, 55, 34, .36), rgba(24, 23, 19, .64) 48%, transparent 76%);
+}
+
+.final-inscription p {
+  margin: 17px 0 24px;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: clamp(23px, 3.2vw, 40px);
+  font-weight: 400;
+  line-height: 1.42;
+}
+
+.final-inscription button {
+  padding: 8px 0 5px;
+  border: 0;
+  border-bottom: 1px solid rgba(205, 170, 99, .5);
+  color: #e2c98e;
+  background: transparent;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.world-vignette,
+.world-grain {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  pointer-events: none;
+}
+
+.world-vignette {
+  box-shadow: inset 0 0 180px rgba(7, 7, 6, .72), inset 0 0 38px rgba(8, 8, 7, .38);
+}
+
+.world-grain {
+  opacity: .16;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.world-minimap {
+  position: fixed;
+  z-index: 70;
+  top: 28px;
+  right: 32px;
+  width: 116px;
+  color: rgba(239, 235, 223, .42);
+  pointer-events: none;
+}
+
+.world-minimap > span {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 7px;
+  font-weight: 650;
+  letter-spacing: .17em;
+  text-align: right;
+}
+
+.world-minimap svg {
+  width: 116px;
+  height: 76px;
+  overflow: visible;
+}
+
+.world-minimap path {
+  fill: none;
+  stroke: rgba(239, 235, 223, .2);
+  stroke-width: 13;
+  vector-effect: non-scaling-stroke;
+}
+
+.world-minimap path.is-travelled,
+.world-minimap path.is-current {
+  stroke: var(--gold);
+  filter: drop-shadow(0 0 3px rgba(204, 167, 94, .45));
+}
+
+.world-minimap path.is-current {
+  stroke-dasharray: 10 20;
+}
+
+.map-origin {
+  fill: var(--bone);
+}
+
+.depth-rail {
+  position: fixed;
+  z-index: 70;
+  top: 50%;
+  left: 28px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: rgba(239, 235, 223, .28);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.depth-rail span {
+  font-size: 7px;
+  font-weight: 650;
+  letter-spacing: .16em;
+  writing-mode: vertical-rl;
+}
+
+.depth-rail span.is-passed {
+  color: rgba(239, 235, 223, .58);
+}
+
+.depth-rail i {
+  width: 1px;
+  height: 38px;
+  background: rgba(239, 235, 223, .18);
+}
+
+.depth-rail i.is-active {
+  background: linear-gradient(var(--gold), rgba(198, 162, 92, .15));
+}
+
+.explore-instruction {
+  position: fixed;
+  z-index: 70;
+  right: 30px;
+  bottom: 26px;
+  left: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  color: rgba(239, 235, 223, .48);
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: .12em;
+  pointer-events: none;
+}
+
+.explore-instruction button {
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(239, 235, 223, .24);
+  color: inherit;
+  background: transparent;
+  font-size: 8px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+@media (max-width: 780px) {
+  .explorer-header {
+    top: 19px;
+    left: 20px;
+    gap: 15px;
+  }
+
+  .surface-title {
+    top: 108px;
+  }
+
+  .surface-title h1 {
+    font-size: clamp(38px, 8.7vw, 58px);
+  }
+
+  .route-portal {
+    width: 210px;
+    min-height: 124px;
+    padding: 14px 12px 14px 60px;
+  }
+
+  .portal-aperture {
+    left: 25px;
+    width: 44px;
+    height: 65px;
+  }
+
+  .portal-copy strong {
+    font-size: 18px;
+  }
+
+  .portal-copy > span {
+    font-size: 9px;
+    line-height: 1.45;
+  }
+
+  .world-minimap {
+    top: 18px;
+    right: 18px;
+    width: 82px;
+  }
+
+  .world-minimap > span {
+    display: none;
+  }
+
+  .world-minimap svg {
+    width: 82px;
+    height: 54px;
+  }
+
+  .depth-rail {
+    left: 12px;
+  }
+
+  .depth-rail span {
+    display: none;
+  }
+
+  .depth-rail i {
+    height: 52px;
+  }
+
+  .explore-instruction {
+    right: 18px;
+    bottom: 15px;
+    left: 18px;
+    justify-content: flex-end;
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explorer-app *,
+  .explorer-app *::before,
+  .explorer-app *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

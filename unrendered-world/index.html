@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f4" />
+    <meta name="description" content="让一件说不清的事，沿着选择逐渐变得清晰。" />
+    <title>方向正在形成</title>
+  </head>
+  <body>
+    <main class="entry" id="entry">
+      <form class="entry-form" id="entry-form">
+        <label for="thought-input">把那件说不清的事放进来</label>
+        <div class="input-shell" id="input-shell">
+          <input
+            id="thought-input"
+            name="thought"
+            type="text"
+            value="我知道它不对，但还说不清哪里。"
+            maxlength="64"
+            autocomplete="off"
+          />
+          <button class="send-button" type="submit" aria-label="进入这句话">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p>ENTER · 进入这句话</p>
+      </form>
+    </main>
+
+    <section class="world" id="world" aria-hidden="true">
+      <canvas id="world-canvas" aria-hidden="true"></canvas>
+      <div class="world-veil" id="world-veil" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <div class="world-index" aria-hidden="true">
+        <span id="step-number">一</span><i></i><span>三</span>
+      </div>
+
+      <article class="root-thought" id="root-thought" aria-hidden="true">
+        <p id="root-text"></p>
+      </article>
+
+      <article class="round-question" id="round-question" aria-live="polite">
+        <small id="round-kicker"></small>
+        <p id="round-prompt"></p>
+      </article>
+
+      <div class="branch-layer" id="branch-layer">
+        <button class="branch-hit" data-branch="0" type="button"></button>
+        <button class="branch-hit" data-branch="1" type="button"></button>
+        <button class="branch-hit" data-branch="2" type="button"></button>
+      </div>
+
+      <article class="resolution" id="resolution" aria-live="polite">
+        <small>方向已经出现</small>
+        <p id="resolution-text"></p>
+        <strong id="resolution-direction"></strong>
+      </article>
+
+      <button class="restart" id="restart" type="button">重新开始</button>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

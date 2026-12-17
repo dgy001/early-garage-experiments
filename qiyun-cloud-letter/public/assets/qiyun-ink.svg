@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#e7e5d2"/>
+      <stop offset=".36" stop-color="#d8dbc4"/>
+      <stop offset=".66" stop-color="#a8b7a1"/>
+      <stop offset="1" stop-color="#274942"/>
+    </linearGradient>
+    <radialGradient id="dawn" cx="50%" cy="50%">
+      <stop stop-color="#f6deb0" stop-opacity=".98"/>
+      <stop offset=".24" stop-color="#dfbd84" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#dfbd84" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloudInk" x2="0" y2="1">
+      <stop stop-color="#6b8e80" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#254b45" stop-opacity=".98"/>
+    </linearGradient>
+    <linearGradient id="valley" x2=".5" y2="1">
+      <stop stop-color="#6e9181"/>
+      <stop offset="1" stop-color="#183c3a"/>
+    </linearGradient>
+    <linearGradient id="goldPath" x2="0" y2="1">
+      <stop stop-color="#f1d69d" stop-opacity=".15"/>
+      <stop offset=".47" stop-color="#eccd8d" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#eccd8d" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="20"/></filter>
+    <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="13" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="20"/><feGaussianBlur stdDeviation=".35"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".1"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <rect width="1920" height="1200" fill="url(#paper)"/>
+  <circle cx="1420" cy="258" r="300" fill="url(#dawn)"/>
+  <circle cx="1420" cy="258" r="66" fill="#edcf98" opacity=".7"/>
+
+  <g filter="url(#soft)" fill="#f0efdc" opacity=".62">
+    <path d="M-120 475c178-85 364-78 504-15 161 73 282 54 454-15 183-73 377-66 563 13 147 63 315 63 625-12v107H-120Z"/>
+    <path d="M-92 615c206-55 355-41 523 14 199 65 331 26 518-20 205-50 376-24 547 45 136 54 260 46 550-7v99H-92Z"/>
+  </g>
+
+  <g filter="url(#ink)">
+    <path fill="#a8b9aa" d="M-120 716c161-122 273-137 395-79 132 63 192 48 296-58 118-120 218-108 319-23 96 80 185 77 302-44 113-116 226-108 329 5 95 104 176 110 306 28 95-61 192-83 313-29v684H-120Z"/>
+    <path fill="url(#cloudInk)" opacity=".83" d="M-120 799c166-90 265-72 393 9 119 75 214 68 315-51 115-135 224-133 327-22 92 98 199 112 319-20 124-136 244-125 348-17 92 95 166 123 301 62 79-36 174-41 293 3v437H-120Z"/>
+    <path fill="#2f6256" d="M-100 1001c176-99 308-87 427 2 128 96 223 70 335-57 109-124 222-112 335-2 104 101 218 120 341-24 118-138 239-124 345-28 102 92 203 104 349 6v302H-100Z"/>
+    <path fill="#153c3b" opacity=".9" d="M-100 1098c155-43 270-55 383-6 120 53 230 76 350-10 128-91 237-62 353 17 112 77 224 83 345-4 132-93 246-72 361-19 75 34 152 44 328-12v136H-100Z"/>
+  </g>
+
+  <path d="M1036 582c-85 32-153 72-146 122 8 59 203 64 206 143 3 68-157 99-223 191-37 52-31 109-4 176H633c22-111 115-161 174-217 56-53 126-99 119-142-8-45-174-69-188-135-10-46 57-102 198-138Z" fill="url(#goldPath)" opacity=".95"/>
+  <path d="M1050 595c-84 40-110 74-91 106 23 39 107 27 125 72" fill="none" stroke="#f5e2ae" stroke-width="2" opacity=".55"/>
+
+  <g transform="translate(1194 600)" filter="url(#ink)">
+    <path d="M-112 83V-17l112-75L113-17V83" fill="#d1c9a9" opacity=".8"/>
+    <path d="m-138-9 138-96L139-9 110-9 0-73-109-9Z" fill="#193d3a"/>
+    <path d="M-112 84h224M-28 84V19h56v65" fill="#284e46"/>
+    <path d="M-85 19h30v27h-30zm140 0h30v27H55z" fill="#efcc8b" opacity=".9"/>
+    <circle cx="-70" cy="-9" r="96" fill="#e8d29d" opacity=".08"/>
+    <path d="M-1-105V-141" stroke="#d6c8a1" stroke-width="3"/><circle cy="-151" r="9" fill="#e6c681"/>
+  </g>
+
+  <g fill="#183d3b" opacity=".72">
+    <path d="m1580 1095 34-143 34 143Zm-73 0 20-95 22 95Zm170 0 46-181 45 181Z"/>
+    <path d="m246 1095 33-142 34 142Zm-80 0 22-102 21 102Zm169 0 42-170 43 170Z"/>
+  </g>
+  <g stroke="#f5e0ab" opacity=".15" fill="none"><path d="M0 781c233-70 402-30 565-56 199-33 307-131 474-127 192 5 278 108 473 72 170-32 273-93 527-62"/><path d="M0 816c227-58 392-21 554-47 201-33 319-129 482-119 184 12 273 102 463 66 169-31 291-89 537-53"/></g>
+  <rect width="1920" height="1200" fill="transparent" filter="url(#grain)" opacity=".24"/>
+</svg>

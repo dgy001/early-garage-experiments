@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collab Workspace · 协作工作区</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Collab Workspace</h1>
+        <p>本地控制台 · 远程协作上传</p>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="connection">连接配置</button>
+        <button class="nav-btn" data-tab="upload">文件上传</button>
+        <button class="nav-btn" data-tab="collab">协作配置</button>
+        <button class="nav-btn" data-tab="remote">远程浏览</button>
+      </nav>
+      <div class="status-box" id="connStatus">未连接</div>
+    </aside>
+
+    <main class="main">
+      <!-- Connection -->
+      <section class="panel active" id="panel-connection">
+        <header class="panel-head">
+          <h2>服务器连接</h2>
+          <p>配置 SSH/SFTP，用于上传文件和部署协作规则。借鉴 remote-file-manager / StackLane 的 SFTP 交互思路。</p>
+        </header>
+        <form id="connectionForm" class="form-grid">
+          <label>名称<input name="name" /></label>
+          <label>主机 (Tailscale IP)<input name="host" placeholder="100.64.0.1" /></label>
+          <label>端口<input name="port" type="number" value="22" /></label>
+          <label>用户名<input name="username" value="dev" /></label>
+          <label class="span-2">私钥路径<input name="privateKeyPath" id="privateKeyPath" placeholder="Windows: C:\Users\...\.ssh\id_ed25519  Mac: ~/.ssh/id_ed25519_collab" /></label>
+          <label class="span-2">远程工作区<input name="remotePath" value="/home/project" /></label>
+          <label class="span-2">密码（首次上传公钥可用，可选）<input name="password" type="password" placeholder="dev 账户密码，仅首次配置时使用" /></label>
+        </form>
+
+        <div class="key-panel">
+          <h3>SSH 密钥</h3>
+          <p class="hint" id="platformHint">检测系统中…</p>
+          <div class="actions">
+            <button class="btn primary" id="generateKeyBtn">一键生成 SSH 密钥</button>
+            <button class="btn" id="refreshKeyBtn">刷新密钥状态</button>
+            <button class="btn" id="deployKeyBtn">上传公钥到服务器</button>
+            <button class="btn" id="copyPubKeyBtn">复制公钥</button>
+          </div>
+          <label class="check-row"><input type="checkbox" id="overwriteKey" /> 覆盖已有密钥文件</label>
+          <pre class="preview" id="publicKeyBox">尚未生成或未读取公钥</pre>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="saveConfigBtn">保存配置</button>
+          <button class="btn" id="testConnBtn">测试连接</button>
+        </div>
+        <pre class="log" id="connectionLog"></pre>
+      </section>
+
+      <!-- Upload -->
+      <section class="panel" id="panel-upload">
+        <header class="panel-head">
+          <h2>上传到远程工作区</h2>
+          <p>拖拽文件或文件夹，保留相对路径上传到服务器。</p>
+        </header>
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-inner">
+            <strong>拖拽文件 / 文件夹到此处</strong>
+            <span>或</span>
+            <div class="drop-actions">
+              <label class="btn">选择文件<input type="file" id="fileInput" multiple hidden /></label>
+              <label class="btn">选择文件夹<input type="file" id="folderInput" webkitdirectory directory multiple hidden /></label>
+            </div>
+          </div>
+        </div>
+        <ul class="queue" id="uploadQueue"></ul>
+        <div class="actions">
+          <button class="btn primary" id="uploadBtn" disabled>开始上传</button>
+          <button class="btn" id="clearQueueBtn">清空列表</button>
+        </div>
+        <pre class="log" id="uploadLog"></pre>
+      </section>
+
+      <!-- Collab -->
+      <section class="panel" id="panel-collab">
+        <header class="panel-head">
+          <h2>协作规则配置</h2>
+          <p>生成并部署 AGENTS.md、.editing.json、Cursor 规则等到服务器。</p>
+        </header>
+        <form id="collabForm" class="form-grid">
+          <label>你的身份<input name="localIdentity" value="windows" /></label>
+          <label>对方身份<input name="partnerIdentity" value="mac" /></label>
+          <label>你负责的目录<input name="localPaths" placeholder="frontend/, docs/" /></label>
+          <label>对方负责的目录<input name="partnerPaths" placeholder="backend/, api/" /></label>
+          <label class="span-2">额外规则<textarea name="extraRules" rows="4"></textarea></label>
+        </form>
+        <div class="actions">
+          <button class="btn" id="previewCollabBtn">预览 AGENTS.md</button>
+          <button class="btn primary" id="deployCollabBtn">部署协作文件到服务器</button>
+          <button class="btn" id="refreshStatusBtn">刷新 .editing.json</button>
+          <button class="btn danger" id="clearStatusBtn">清空编辑状态</button>
+        </div>
+        <div class="split">
+          <div>
+            <h3>AGENTS.md 预览</h3>
+            <pre class="preview" id="agentsPreview"></pre>
+          </div>
+          <div>
+            <h3>远程 .editing.json</h3>
+            <pre class="preview" id="editingStatus">{}</pre>
+          </div>
+        </div>
+        <pre class="log" id="collabLog"></pre>
+      </section>
+
+      <!-- Remote -->
+      <section class="panel" id="panel-remote">
+        <header class="panel-head">
+          <h2>远程文件浏览</h2>
+          <p id="remotePathLabel">/home/project</p>
+        </header>
+        <div class="actions">
+          <button class="btn" id="refreshRemoteBtn">刷新</button>
+          <button class="btn" id="remoteUpBtn">上级目录</button>
+        </div>
+        <div class="remote-list" id="remoteList"></div>
+        <pre class="log" id="remoteLog"></pre>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

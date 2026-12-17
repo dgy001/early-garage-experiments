@@ -1,0 +1,74 @@
+:root { --paper:#f3f2ed; --ink:#11110f; --night:#151513; --bone:#eeeae0; --gold:#d8b56a; }
+* { box-sizing:border-box; }
+html,body,#root { width:100%; min-height:100%; margin:0; }
+body { overflow:hidden; }
+button,textarea { font:inherit; }
+.game-app { position:relative; width:100vw; height:100dvh; overflow:hidden; color:var(--ink); background:var(--paper); font-family:"Songti SC","STSong","Noto Serif CJK SC",serif; }
+.game-header { position:fixed; z-index:100; top:24px; left:24px; display:flex; align-items:center; gap:18px; font-family:"Helvetica Neue","PingFang SC",sans-serif; font-size:9px; letter-spacing:.25em; }
+.game-header b { font-weight:400; letter-spacing:.12em; }
+.game-header button { padding:0 0 2px; border:0; border-bottom:1px solid currentColor; color:inherit; background:transparent; cursor:pointer; font-size:10px; letter-spacing:.06em; }
+.game-surface { position:absolute; inset:0; background:radial-gradient(circle at 50% 58%,rgba(255,255,255,.92),transparent 38%),var(--paper); }
+.game-intro { position:absolute; top:26%; left:50%; width:min(900px,90vw); text-align:center; }
+.game-intro small { color:rgba(18,18,15,.44); font-family:"Helvetica Neue","PingFang SC",sans-serif; font-size:10px; letter-spacing:.18em; }
+.game-intro h1 { margin:24px 0 12px; font-size:clamp(38px,5.8vw,76px); font-weight:400; letter-spacing:-.045em; line-height:1.06; }
+.game-intro p { margin:0; color:rgba(18,18,15,.43); font-size:17px; }
+.game-shell { position:fixed; z-index:20; overflow:hidden; border:1px solid rgba(17,17,15,.09); background:#e6e5e0; box-shadow:0 24px 70px rgba(22,22,18,.08),inset 0 1px rgba(255,255,255,.74); will-change:width,height,top,border-radius,background-color; }
+.game-entry { position:absolute; z-index:50; inset:0; display:flex; width:100%; height:100%; padding:10px; border:0; border-radius:inherit; background:transparent; }
+.game-entry textarea { flex:1; min-width:0; height:52px; padding:13px 14px; resize:none; border:0; outline:0; color:var(--ink); background:transparent; font-size:16px; line-height:1.5; }
+.game-entry textarea::placeholder { color:rgba(17,17,15,.31); }
+.game-entry button { min-width:102px; height:52px; border:0; border-radius:15px; color:#f5f2e9; background:#141412; cursor:pointer; }
+.game-entry button span { padding-left:7px; color:var(--gold); }
+.game-world { position:absolute; z-index:10; inset:0; overflow:hidden; border-radius:inherit; color:var(--bone); background:radial-gradient(ellipse at 50% 40%,rgba(153,147,134,.13),transparent 55%),linear-gradient(158deg,#292824 0%,#1c1b18 48%,#121210 100%); cursor:crosshair; }
+.game-camera { position:absolute; top:0; left:0; width:2800px; height:2200px; will-change:transform; }
+.game-landscape,.game-paths { position:absolute; inset:0; width:2800px; height:2200px; overflow:visible; }
+.game-depth-masses path { fill:#090908; opacity:.44; }
+.game-contours path { fill:none; stroke:rgba(235,231,220,.055); stroke-width:1.2; }
+.game-landmarks path { fill:rgba(4,4,3,.28); stroke:rgba(235,231,220,.055); stroke-width:1; }
+.game-dust circle { fill:rgba(235,231,220,.15); }
+.game-route { fill:none; stroke:rgba(240,236,226,.62); stroke-width:1.2; vector-effect:non-scaling-stroke; }
+.game-route.is-dimmed { stroke:rgba(240,236,226,.18); }
+.game-route.is-targeted { stroke:rgba(247,243,232,.94); stroke-width:1.8; filter:drop-shadow(0 0 5px rgba(245,241,230,.22)); }
+.game-route--gold { stroke:var(--gold); stroke-width:1.8; }
+.game-route--glow { stroke-width:10; opacity:.38; filter:blur(7px); }
+.game-trail { fill:none; stroke:rgba(216,181,106,.48); stroke-width:1.25; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 5px rgba(216,181,106,.3)); }
+.game-root { position:absolute; width:520px; transform:translate(-50%,-70%); color:rgba(240,236,226,.32); text-align:center; font-family:"Helvetica Neue","PingFang SC",sans-serif; font-size:9px; letter-spacing:.12em; pointer-events:none; }
+.game-root p { margin:11px 0 12px; color:rgba(244,240,230,.72); font-family:"Songti SC","STSong","Noto Serif CJK SC",serif; font-size:20px; letter-spacing:0; line-height:1.45; }
+.game-root i { display:block; width:18px; height:34px; margin:10px auto; border:1px solid rgba(240,236,226,.16); border-radius:48% 52% 45% 55% / 34% 38% 62% 66%; background:rgba(3,3,2,.28); }
+.game-beacon { position:absolute; width:170px; height:170px; padding:0; border:0; color:var(--bone); background:transparent; transform:translate(-50%,-50%); cursor:pointer; }
+.game-beacon:focus { outline:0; }
+.game-beacon:focus-visible .beacon-rings { border-color:rgba(216,181,106,.72); box-shadow:0 0 28px rgba(216,181,106,.12); }
+.beacon-rings,.beacon-rings i,.beacon-rings b { position:absolute; top:50%; left:50%; display:block; transform:translate(-50%,-50%); }
+.beacon-rings { width:82px; height:112px; border:1px solid rgba(241,237,227,.2); border-radius:48% 52% 43% 57% / 34% 38% 62% 66%; background:rgba(2,2,2,.48); box-shadow:inset 0 -24px 42px rgba(0,0,0,.46); transition:transform .35s,border-color .35s,box-shadow .35s; }
+.beacon-rings::after { content:""; position:absolute; left:50%; bottom:13px; width:54px; border-top:1px solid rgba(241,237,227,.14); transform:translateX(-50%); }
+.beacon-rings i:first-child { width:38px; height:72px; border:1px solid rgba(241,237,227,.13); border-radius:49% 51% 46% 54% / 31% 35% 65% 69%; background:#050504; }
+.beacon-rings i:nth-child(2) { display:none; }
+.beacon-rings b { width:3px; height:22px; border:0; border-radius:3px; background:rgba(241,237,227,.54); box-shadow:0 0 14px rgba(241,237,227,.22); }
+.beacon-label { position:absolute; top:128px; left:50%; width:220px; color:rgba(241,237,227,.58); transform:translateX(-50%); text-align:center; font-size:17px; transition:color .35s,transform .35s; }
+.beacon-label small { margin-right:10px; color:rgba(241,237,227,.25); font-family:"Helvetica Neue","PingFang SC",sans-serif; font-size:8px; }
+.game-beacon:hover .beacon-rings,.game-beacon.is-near .beacon-rings { border-color:rgba(241,237,227,.62); transform:translate(-50%,-50%) scale(1.08); box-shadow:inset 0 0 34px rgba(0,0,0,.42),0 0 24px rgba(241,237,227,.04); }
+.game-beacon:hover .beacon-label,.game-beacon.is-near .beacon-label { color:rgba(248,244,234,.96); transform:translateX(-50%) translateY(3px); }
+.game-beacon.is-near .beacon-rings b { background:var(--gold); box-shadow:0 0 24px rgba(216,181,106,.76); }
+.game-beacon.is-selected .beacon-rings { border-color:rgba(216,181,106,.58); }
+.game-beacon.is-selected .beacon-rings b { background:var(--gold); }
+.game-beacon.is-dimmed { opacity:.12; pointer-events:none; }
+.game-player { position:absolute; z-index:20; width:16px; height:16px; transform:translate(-50%,-50%); pointer-events:none; }
+.game-player i { position:absolute; inset:3px; border-radius:50%; background:#f0cb78; box-shadow:0 0 12px rgba(240,203,120,.9),0 0 34px rgba(216,181,106,.62); }
+.game-player b { position:absolute; inset:-13px; border:1px solid rgba(216,181,106,.24); border-radius:50%; animation:player-breathe 1.8s ease-in-out infinite; }
+@keyframes player-breathe { 50% { transform:scale(1.35); opacity:.28; } }
+.game-target { position:absolute; width:28px; height:28px; border:1px solid rgba(216,181,106,.44); border-radius:50%; transform:translate(-50%,-50%); pointer-events:none; animation:target-pulse 1s ease-out infinite; }
+@keyframes target-pulse { to { transform:translate(-50%,-50%) scale(1.7); opacity:0; } }
+.game-signal-panel { position:fixed; z-index:70; bottom:calc(34px + 4vh); left:50%; width:min(560px,calc(100vw - 40px)); padding:20px 24px 18px 29px; border:0; border-left:1px solid rgba(216,181,106,.5); border-radius:0; color:var(--bone); background:linear-gradient(90deg,rgba(24,23,20,.86),rgba(24,23,20,.62) 65%,transparent); box-shadow:none; backdrop-filter:blur(8px); transform:translateX(-50%); cursor:default; }
+.game-signal-panel small { color:rgba(240,236,226,.38); font-family:"Helvetica Neue","PingFang SC",sans-serif; font-size:9px; letter-spacing:.14em; }
+.game-signal-panel h2 { margin:9px 0 6px; font-size:24px; font-weight:400; }
+.game-signal-panel p { margin:0 0 14px; color:rgba(240,236,226,.56); font-size:13px; line-height:1.65; }
+.game-signal-panel button { padding:8px 0; border:0; border-bottom:1px solid rgba(216,181,106,.5); color:var(--gold); background:transparent; cursor:pointer; font-size:12px; }
+.game-signal-panel kbd { margin-left:9px; padding:2px 6px; border:1px solid rgba(216,181,106,.26); border-radius:5px; font-family:inherit; font-size:9px; }
+.game-controls { position:fixed; z-index:60; right:calc(22px + 4vw); bottom:calc(20px + 4vh); display:flex; gap:18px; color:rgba(240,236,226,.34); font-family:"Helvetica Neue","PingFang SC",sans-serif; font-size:9px; letter-spacing:.08em; }
+.game-result { position:fixed; z-index:80; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10vw; background:rgba(17,17,15,.58); backdrop-filter:blur(6px); text-align:center; cursor:default; }
+.game-result small { color:rgba(240,236,226,.4); font-family:"Helvetica Neue","PingFang SC",sans-serif; font-size:10px; letter-spacing:.15em; }
+.game-result h2 { max-width:850px; margin:22px 0 28px; font-size:clamp(28px,4vw,52px); font-weight:400; line-height:1.42; }
+.game-result button { padding:9px 0; border:0; border-bottom:1px solid rgba(216,181,106,.5); color:var(--gold); background:transparent; cursor:pointer; font-size:12px; }
+.game-grain { position:absolute; z-index:40; inset:0; opacity:.075; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E"); }
+.game-vignette { position:absolute; z-index:39; inset:0; pointer-events:none; box-shadow:inset 0 0 150px rgba(0,0,0,.46); }
+@media(max-width:760px){ .game-header{top:18px;left:18px}.game-intro{top:20%}.game-entry textarea{font-size:14px}.game-entry button{min-width:88px}.game-minimap{top:58px;right:14px;transform:scale(.82);transform-origin:top right}.game-controls{left:50%;right:auto;bottom:16px;transform:translateX(-50%);white-space:nowrap}.game-controls span:first-child{display:none} }
+@media(prefers-reduced-motion:reduce){ .game-player b,.game-target{animation:none} }

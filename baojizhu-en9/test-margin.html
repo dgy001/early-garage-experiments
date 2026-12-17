@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  /* 测试1：普通文档流 */
+  .parent-block {
+    display: block;
+    height: 300px;
+    background: #eee;
+    margin-bottom: 20px;
+  }
+  .parent-block .child {
+    width: 100px;
+    height: 100px;
+    margin: auto;
+    background: red;
+  }
+
+  /* 测试2：Flex 容器 */
+  .parent-flex {
+    display: flex;
+    height: 300px;
+    background: #ddd;
+  }
+  .parent-flex .child {
+    width: 100px;
+    height: 100px;
+    margin: auto;
+    background: green;
+  }
+</style>
+</head>
+<body>
+  <p>测试1：display: block 父元素（红色方块不会垂直居中）</p>
+  <div class="parent-block">
+    <div class="child"></div>
+  </div>
+
+  <p>测试2：display: flex 父元素（绿色方块会垂直居中）</p>
+  <div class="parent-flex">
+    <div class="child"></div>
+  </div>
+</body>
+</html>

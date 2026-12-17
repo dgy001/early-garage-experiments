@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antigravity TTS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a26;
+  --border: #2a2a3a;
+  --text: #e8e8f0;
+  --text2: #8888a0;
+  --accent: #6c5ce7;
+  --accent2: #a29bfe;
+  --glow: rgba(108, 92, 231, 0.3);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.container {
+  max-width: 700px;
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 30px 0 20px;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+}
+
+header p {
+  color: var(--text2);
+  font-size: 0.85rem;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msg {
+  padding: 14px 18px;
+  border-radius: 16px;
+  max-width: 90%;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  position: relative;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.msg.ai {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.msg.ai.speaking {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--glow);
+}
+
+.msg.user {
+  background: var(--accent);
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.msg .play-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--accent2);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.msg .play-btn:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.controls {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.controls-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.control-group {
+  flex: 1;
+  min-width: 120px;
+}
+
+.control-group label {
+  font-size: 0.7rem;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.control-group select,
+.control-group input[type="range"] {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  font-family: inherit;
+}
+
+.control-group input[type="range"] {
+  -webkit-appearance: none;
+  height: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 16px;
+}
+
+.input-area textarea {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: none;
+  height: 52px;
+  line-height: 1.5;
+  transition: border-color 0.2s;
+}
+
+.input-area textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.input-area textarea::placeholder {
+  color: var(--text2);
+}
+
+.send-btn {
+  background: var(--accent);
+  border: none;
+  color: white;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.send-btn:hover {
+  background: var(--accent2);
+  transform: scale(1.05);
+}
+
+.stop-btn {
+  background: #e74c3c;
+  border: none;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: inherit;
+  font-weight: 500;
+  margin: 0 auto 10px;
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+
+.stop-btn:hover { background: #c0392b; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🔊 Antigravity TTS</h1>
+    <p>Paste text below, hear it spoken aloud</p>
+  </header>
+
+  <div class="controls">
+    <div class="controls-row">
+      <div class="control-group" style="flex:2">
+        <label>Voice</label>
+        <select id="voiceSelect"></select>
+      </div>
+      <div class="control-group">
+        <label>Speed: <span id="rateVal">1.0</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+      </div>
+      <div class="control-group">
+        <label>Pitch: <span id="pitchVal">1.0</span></label>
+        <input type="range" id="pitch" min="0.5" max="1.5" step="0.1" value="1">
+      </div>
+    </div>
+  </div>
+
+  <div class="messages" id="messages">
+    <div class="msg ai">
+      Hey! 👋 Paste any English text and I'll read it aloud for you. You can also click the 🔊 button on any message to replay it.
+    </div>
+  </div>
+
+  <button class="stop-btn" id="stopBtn" onclick="stopSpeaking()">⏹ Stop Speaking</button>
+
+  <div class="input-area">
+    <textarea id="input" placeholder="Paste or type English text here..." 
+      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();speak()}"></textarea>
+    <button class="send-btn" onclick="speak()">▶</button>
+  </div>
+</div>
+
+<script>
+const synth = window.speechSynthesis;
+const msgBox = document.getElementById('messages');
+const input = document.getElementById('input');
+const voiceSelect = document.getElementById('voiceSelect');
+const rateSlider = document.getElementById('rate');
+const pitchSlider = document.getElementById('pitch');
+const stopBtn = document.getElementById('stopBtn');
+let voices = [];
+let currentMsgEl = null;
+
+function loadVoices() {
+  voices = synth.getVoices().filter(v => v.lang.startsWith('en'));
+  voiceSelect.innerHTML = '';
+  voices.forEach((v, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = `${v.name} (${v.lang})`;
+    if (v.name.includes('Samantha') || v.name.includes('Google US')) opt.selected = true;
+    voiceSelect.appendChild(opt);
+  });
+}
+
+synth.onvoiceschanged = loadVoices;
+loadVoices();
+
+rateSlider.oninput = () => document.getElementById('rateVal').textContent = rateSlider.value;
+pitchSlider.oninput = () => document.getElementById('pitchVal').textContent = pitchSlider.value;
+
+function speak() {
+  const text = input.value.trim();
+  if (!text) return;
+
+  // Add user message
+  addMsg(text, 'user');
+
+  // Speak it
+  const aiMsg = addMsg(text, 'ai');
+  speakText(text, aiMsg);
+
+  input.value = '';
+  input.style.height = '52px';
+}
+
+function addMsg(text, type) {
+  const div = document.createElement('div');
+  div.className = `msg ${type}`;
+  div.textContent = text;
+
+  if (type === 'ai') {
+    const btn = document.createElement('button');
+    btn.className = 'play-btn';
+    btn.textContent = '🔊';
+    btn.onclick = () => speakText(text, div);
+    div.appendChild(btn);
+  }
+
+  msgBox.appendChild(div);
+  msgBox.scrollTop = msgBox.scrollHeight;
+  return div;
+}
+
+function speakText(text, msgEl) {
+  synth.cancel();
+  if (currentMsgEl) currentMsgEl.classList.remove('speaking');
+
+  const utter = new SpeechSynthesisUtterance(text);
+  const vi = voiceSelect.value;
+  if (voices[vi]) utter.voice = voices[vi];
+  utter.rate = parseFloat(rateSlider.value);
+  utter.pitch = parseFloat(pitchSlider.value);
+
+  currentMsgEl = msgEl;
+  msgEl.classList.add('speaking');
+  stopBtn.style.display = 'block';
+
+  utter.onend = () => {
+    msgEl.classList.remove('speaking');
+    stopBtn.style.display = 'none';
+    currentMsgEl = null;
+  };
+
+  utter.onerror = () => {
+    msgEl.classList.remove('speaking');
+    stopBtn.style.display = 'none';
+    currentMsgEl = null;
+  };
+
+  synth.speak(utter);
+}
+
+function stopSpeaking() {
+  synth.cancel();
+  if (currentMsgEl) currentMsgEl.classList.remove('speaking');
+  stopBtn.style.display = 'none';
+  currentMsgEl = null;
+}
+
+// Auto-resize textarea
+input.addEventListener('input', function() {
+  this.style.height = '52px';
+  this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+});
+</script>
+</body>
+</html>

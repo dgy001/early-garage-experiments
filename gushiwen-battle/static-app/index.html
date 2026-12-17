@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>古诗文大作战</title>
+    <meta
+      name="description"
+      content="古诗文大作战第一版：通过剧情闯关和中考导向小测验记住《十五从军征》。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%239d2f22'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='34' fill='%23fff9ed' font-family='serif'%3E诗%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/styles.css?v=memory-fun-10" />
+  </head>
+  <body>
+    <div class="scroll-bg" aria-hidden="true">
+      <span class="scroll-rod top"></span>
+      <span class="scroll-rod bottom"></span>
+      <span class="scroll-edge left"></span>
+      <span class="scroll-edge right"></span>
+    </div>
+
+    <div class="app-shell">
+      <header class="topbar" aria-label="应用顶部信息">
+        <div class="brand-mark" aria-hidden="true">诗</div>
+        <div>
+          <p class="eyebrow">中考古诗闯关</p>
+          <h1>古诗文大作战</h1>
+        </div>
+        <button class="ghost-button" id="restartButton" type="button">重置</button>
+      </header>
+
+      <main>
+        <section class="screen screen-home is-active" id="homeScreen" aria-labelledby="homeTitle">
+          <div class="hero-layout">
+            <div class="hero-copy">
+              <p class="seal">第一关</p>
+              <h2 id="homeTitle">十五从军征</h2>
+              <p class="hero-subtitle">
+                先把老兵归乡变成 8 个镜头，再用画面选句、手写背诗和中考式小测，把诗句、顺序、情感锁在脑子里。
+              </p>
+              <div class="hero-actions">
+                <button class="primary-button" id="startButton" type="button">开始挑战</button>
+                <button class="text-button" id="previewButton" type="button">查看关卡结构</button>
+              </div>
+            </div>
+
+            <div class="poem-panel" aria-label="本关诗文">
+              <p class="panel-kicker">汉乐府</p>
+              <h3>《十五从军征》</h3>
+              <p>
+                十五从军征，八十始得归。<br />
+                道逢乡里人：“家中有阿谁？”<br />
+                “遥看是君家，松柏冢累累。”<br />
+                兔从狗窦入，雉从梁上飞。<br />
+                中庭生旅谷，井上生旅葵。<br />
+                舂谷持作饭，采葵持作羹。<br />
+                羹饭一时熟，不知贻阿谁。<br />
+                出门东向看，泪落沾我衣。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen screen-map" id="mapScreen" aria-labelledby="mapTitle">
+          <div class="section-head">
+            <p class="eyebrow">关卡结构</p>
+            <h2 id="mapTitle">一首诗，一条完整记忆路径</h2>
+          </div>
+          <div class="route-list">
+            <article><span>01</span><h3>剧情入诗</h3><p>逐字阅读老兵归乡的故事，把诗句变成画面。</p></article>
+            <article><span>02</span><h3>原句锚定</h3><p>每段剧情后出现对应原诗句，建立“画面到句子”的连接。</p></article>
+            <article><span>03</span><h3>镜头选句</h3><p>看一个画面，立刻从四句诗里选出对应原句，选完马上反馈。</p></article>
+            <article><span>04</span><h3>手写背诗</h3><p>在田字格里写下一个字，笔画正确才露出诗句。</p></article>
+            <article><span>05</span><h3>中考小测</h3><p>题干逐字出现，选项整块出现，练情境默写、理解默写、易错字和主旨。</p></article>
+            <article><span>06</span><h3>得分反馈</h3><p>看见错题和解析，知道下一轮该复习哪里。</p></article>
+          </div>
+          <button class="primary-button" id="mapStartButton" type="button">进入剧情关</button>
+        </section>
+
+        <section class="screen screen-story" id="storyScreen" aria-labelledby="storyTitle">
+          <div class="progress-row" aria-label="剧情进度">
+            <span id="storyStepLabel">剧情 1 / 5</span>
+            <div class="progress-track"><div class="progress-fill" id="storyProgress"></div></div>
+          </div>
+          <div class="reading-stage">
+            <nav class="story-rail" id="storyRail" aria-label="剧情目录"></nav>
+            <article class="story-page">
+              <div class="story-label-row">
+                <p class="seal" id="storyAct">第一幕</p>
+                <span id="storyTone">白描长镜头</span>
+              </div>
+              <h2 id="storyTitle">巨大的时间断层</h2>
+              <div class="scene-window" id="sceneWindow" aria-hidden="true">
+                <span class="scene-sky"></span>
+                <span class="scene-ground"></span>
+                <span class="scene-mark one"></span>
+                <span class="scene-mark two"></span>
+                <span class="scene-mark three"></span>
+              </div>
+              <div class="sensory-row" aria-label="想象线索">
+                <p><span>看</span><strong id="senseLook">黄土路尽头，一个老兵慢慢走近。</strong></p>
+                <p><span>听</span><strong id="senseSound">风声，枯叶声，没有配乐。</strong></p>
+                <p><span>停</span><strong id="senseFocus">镜头停在拐杖和脚步上。</strong></p>
+              </div>
+              <div class="typewriter-box story-copy" aria-live="polite"><p id="storyText"></p></div>
+              <div class="verse-strip is-hidden" id="verseStrip">
+                <span id="verseLabel">对应原句</span>
+                <strong id="verseText"></strong>
+              </div>
+            </article>
+          </div>
+          <div class="control-row">
+            <button class="ghost-button" id="skipStoryTypingButton" type="button">立即显示</button>
+            <button class="primary-button" id="nextStoryButton" type="button" disabled>继续</button>
+          </div>
+        </section>
+
+        <section class="screen screen-memory" id="memoryScreen" aria-labelledby="memoryTitle">
+          <div class="progress-row" aria-label="记忆进度">
+            <span id="memoryStepLabel">记忆 1 / 8</span>
+            <div class="progress-track"><div class="progress-fill" id="memoryProgress"></div></div>
+          </div>
+          <div class="memory-stage" id="memoryStage">
+            <div class="memory-head">
+              <div>
+                <p class="seal">科学记忆</p>
+                <h2 id="memoryTitle">看画面，提取原句</h2>
+              </div>
+              <div class="science-tags" aria-label="记忆方法">
+                <span>主动回忆</span>
+                <span>双重编码</span>
+                <span>即时反馈</span>
+              </div>
+            </div>
+
+            <div class="memory-stats" aria-label="记忆状态">
+              <span id="memoryModeLabel">画面找句</span>
+              <strong id="memoryStreak">连中 0</strong>
+            </div>
+
+            <div class="memory-card" id="memoryCard">
+              <div class="memory-card-top">
+                <span id="memoryCardNumber">01</span>
+                <strong id="memoryCueTitle">时间断层</strong>
+              </div>
+              <p id="memoryCueText">十五岁被征走，八十岁才回来。</p>
+              <div class="memory-hint is-hidden" id="memoryHint"></div>
+            </div>
+
+            <div class="memory-choice-wrap" aria-label="画面选句">
+              <span>别重读全文。先在脑子里看画面，再点对应原句。</span>
+              <div class="memory-options" id="memoryOptions"></div>
+            </div>
+
+            <label class="memory-input-wrap is-hidden" for="memoryInput">
+              <span>备用输入</span>
+              <textarea
+                id="memoryInput"
+                class="memory-input"
+                rows="3"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                aria-label="写出对应原句"
+              ></textarea>
+            </label>
+
+            <div class="memory-feedback is-hidden" id="memoryFeedback" aria-live="polite"></div>
+          </div>
+          <div class="control-row">
+            <button class="ghost-button" id="memoryHintButton" type="button">首字链</button>
+            <button class="ghost-button" id="memoryRevealButton" type="button">直接锁定</button>
+            <button class="primary-button is-hidden" id="memoryCheckButton" type="button">检查</button>
+            <button class="primary-button" id="nextMemoryButton" type="button" disabled>下一镜头</button>
+          </div>
+        </section>
+
+        <section class="screen screen-recite" id="reciteScreen" aria-labelledby="reciteTitle">
+          <div class="progress-row" aria-label="背诵进度">
+            <span id="reciteStepLabel">背诵 1 / 8</span>
+            <div class="progress-track"><div class="progress-fill" id="reciteProgress"></div></div>
+          </div>
+          <div class="recite-stage" id="reciteStage">
+            <p class="seal">背诗关</p>
+            <h2 id="reciteTitle">逐句默写</h2>
+            <div class="recite-meta">
+              <span id="reciteLineLabel">第 1 句</span>
+              <span id="reciteFeedback">在田字格里写对下一个字，诗句才会显现。</span>
+            </div>
+            <div class="recite-board" id="reciteBoard" aria-live="polite"></div>
+            <div class="handwrite-panel" aria-label="手写练习区">
+              <div class="handwrite-head">
+                <span>手写下一个字</span>
+                <strong id="handwriteStatus">在格子里写</strong>
+              </div>
+              <div class="handwrite-box">
+                <div id="handwriteWriter" class="handwrite-writer"></div>
+                <div id="handwriteLoading" class="handwrite-loading">加载手写格...</div>
+              </div>
+              <div class="handwrite-actions">
+                <button class="ghost-button" id="clearHandwriteButton" type="button">重写这个字</button>
+                <button class="ghost-button" id="showOutlineButton" type="button">看一眼字形</button>
+              </div>
+            </div>
+          </div>
+          <div class="control-row">
+            <button class="ghost-button" id="resetReciteLineButton" type="button">重练本句</button>
+            <button class="primary-button" id="nextReciteButton" type="button" disabled>下一句</button>
+          </div>
+        </section>
+
+        <section class="screen screen-quiz" id="quizScreen" aria-labelledby="quizTitle">
+          <div class="progress-row" aria-label="答题进度">
+            <span id="quizStepLabel">题目 1 / 7</span>
+            <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
+          </div>
+          <div class="quiz-stage">
+            <p class="seal" id="quizType">情境化默写</p>
+            <h2 id="quizTitle">中考小测</h2>
+            <div class="typewriter-box question-box" aria-live="polite"><p id="questionText"></p></div>
+            <div class="options-grid" id="optionsGrid" aria-label="答案选项"></div>
+            <div class="feedback-panel is-hidden" id="feedbackPanel" aria-live="polite">
+              <p id="feedbackTitle"></p>
+              <p id="feedbackText"></p>
+            </div>
+          </div>
+          <div class="control-row">
+            <button class="ghost-button" id="skipQuestionTypingButton" type="button">立即显示</button>
+            <button class="primary-button" id="nextQuestionButton" type="button" disabled>下一题</button>
+          </div>
+        </section>
+
+        <section class="screen screen-result" id="resultScreen" aria-labelledby="resultTitle">
+          <div class="result-layout">
+            <div class="score-block">
+              <p class="eyebrow">挑战结果</p>
+              <h2 id="resultTitle"><span id="scoreValue">0</span><small>/ 7</small></h2>
+              <p id="resultSummary">本轮完成。</p>
+            </div>
+            <div class="review-block">
+              <h3>错题回看</h3>
+              <div id="reviewList"></div>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-button" id="retryButton" type="button">重新挑战</button>
+            <button class="text-button" id="homeButton" type="button">返回首页</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/vendor/hanzi-writer.min.js"></script>
+    <script src="/app.js?v=memory-fun-10"></script>
+  </body>
+</html>

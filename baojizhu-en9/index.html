@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GFI Grade 9 Mastery | 包记住的！</title>
+    <!-- Modern Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=DotGothic16&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- ATMOSPHERE CANVAS -->
+    <canvas id="atmosphere-canvas"></canvas>
+    <div class="vignette" id="vignette"></div>
+    <div id="app">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo">🚀 G9 Master</div>
+            <div class="stats-mini">
+                <span id="global-timer">00:00</span>
+                <div class="streak-badge">🔥 <span id="streak-count">0</span></div>
+            </div>
+        </header>
+
+        <!-- VIEW: DASHBOARD -->
+        <section id="view-dashboard" class="view active">
+            <div class="hero">
+                <h1>Ready to <span class="highlight">Master</span>?</h1>
+                <p>Grade 9 Vocabulary & Grammar. 3 Hours to Perfection.</p>
+            </div>
+
+            <div class="progress-card">
+                <div class="mastery-display">
+                    <span class="percentage">0%</span>
+                </div>
+                <div class="radar-container">
+                    <canvas id="radar-chart"></canvas>
+                </div>
+                <div class="stats-text">
+                    <p>Mastery: <span id="mastered-count">0</span> / <span id="total-count">0</span></p>
+                </div>
+            </div>
+
+            <button id="btn-start" class="btn-primary pulse">START SESSION</button>
+            <div class="session-info">Time Left Today: <span id="time-remaining">60m</span></div>
+        </section>
+
+        <!-- VIEW: SLICING MODE (Piano Tiles style) -->
+        <section id="view-slicing" class="view hidden">
+            <div class="slicing-stats">
+                <div class="slicing-combo">COMBO: <span id="slicing-combo-count">0</span></div>
+            </div>
+            <div id="slicing-container" class="slicing-container">
+                <!-- Slicing items injected here -->
+            </div>
+        </section>
+
+        <!-- VIEW: RAPID CHOICE (BOMB DEFUSAL) -->
+        <section id="view-rapid" class="view hidden">
+            <div class="rapid-header has-fuse">
+                <div class="fuse-container">
+                    <div id="fuse-bar" class="fuse-bar"></div>
+                </div>
+                <div class="bomb-icon">💣 <span id="bomb-timer">10.0</span>s</div>
+            </div>
+
+            <div class="rapid-question-container">
+                <div class="question-label">SINGLE CHOICE</div>
+                <div id="rapid-question-text" class="rapid-question">Question Text Here</div>
+            </div>
+
+            <div id="rapid-options" class="rapid-options-grid">
+                <!-- A/B/C/D Buttons injected here -->
+            </div>
+        </section>
+
+        <!-- VIEW: ASSEMBLY MODE (SUPERHOT style) -->
+        <section id="view-assembly" class="view hidden">
+            <div class="assembly-header">ASSEMBLE SENTENCE</div>
+            <div id="assembly-rail" class="assembly-rail">
+                <!-- Target slots -->
+            </div>
+            <div id="assembly-bin" class="assembly-bin">
+                <!-- Draggable blocks -->
+            </div>
+        </section>
+
+        <!-- VIEW: QUIZ -->
+        <section id="view-quiz" class="view hidden">
+            <div class="quiz-header">
+                <div class="combo-meter">Combo: <span id="combo-count">0</span> x</div>
+                <div class="progress-bar-container">
+                    <div id="quiz-progress" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="card-container">
+                <div id="learning-card" class="card">
+                    <!-- Content injected by JS -->
+                    <div class="card-content">
+                        <span class="tag">Vocabulary</span>
+                        <h2 class="question-text">textbook</h2>
+                        <div id="options-container"></div>
+                    </div>
+                </div>
+                <div class="swipe-indicator left">KILL</div>
+                <div class="swipe-indicator right">PASS</div>
+            </div>
+
+            <div id="feedback-overlay" class="feedback-overlay hidden">
+                <div class="feedback-content">
+                    <div class="feedback-icon">✅</div>
+                    <div class="feedback-text">Excellent!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: BOSS BATTLE -->
+        <section id="view-boss" class="view hidden">
+            <div class="boss-header">
+                <div class="boss-title">UNIT 1 BOSS: THE TEXTBOOK GOLEM</div>
+            </div>
+
+            <div class="battle-stage">
+                <div class="health-system">
+                    <div class="hp-label">BOSS HP</div>
+                    <div class="hp-bar-container boss">
+                        <div id="boss-hp-fill" class="hp-fill" style="width: 100%;"></div>
+                    </div>
+
+                    <div class="player-hp-section">
+                        <div class="hp-label">PLAYER ENERGY</div>
+                        <div class="hp-bar-container player">
+                            <div id="player-hp-fill" class="hp-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="boss-question-container">
+                    <!-- Similar to card but more aggressive -->
+                    <div id="boss-card" class="card boss-style">
+                        <div class="card-content">
+                            <h2 id="boss-question-text" class="question-text">?</h2>
+                            <div id="boss-options" class="options-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: LOCKED (Limit Reached) -->
+        <section id="view-locked" class="view hidden">
+            <div class="lock-screen">
+                <div class="lock-icon">🔒</div>
+                <h2>Session Complete</h2>
+                <p>Great work! Your brain needs rest to consolidate memory.</p>
+                <p>Come back tomorrow to continue your streak.</p>
+                <div class="countdown">Next session in: <span id="next-session-timer">--:--:--</span></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/data.js"></script>
+    <script src="js/confetti.js"></script>
+    <script src="js/v2_foundation.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

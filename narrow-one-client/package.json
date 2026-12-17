@@ -1,0 +1,11 @@
+{
+  "name": "narrow-one-stock-client",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node launch.cjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.62.1"
+  }
+}
