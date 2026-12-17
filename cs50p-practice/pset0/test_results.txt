@@ -1,0 +1,56 @@
+python3 test_indoor.py
+🧪 Testing indoor.py...
+
+✅ Test 1 passed
+✅ Test 2 passed
+✅ Test 3 passed
+✅ Test 4 passed
+
+Score: 4 / 4
+
+python3 test_playback.py
+🧪 Testing playback.py...
+
+✅ Test 1 passed
+✅ Test 2 passed
+✅ Test 3 passed
+✅ Test 4 passed
+
+Score: 4 / 4
+
+python3 test_faces.py
+🧪 Testing faces.py...
+
+✅ Test 1 passed
+✅ Test 2 passed
+✅ Test 3 passed
+✅ Test 4 passed
+
+Score: 4 / 4
+
+python3 test_einstein.py
+🧪 Testing einstein.py...
+
+✅ Test 1 passed
+✅ Test 2 passed
+✅ Test 3 passed
+✅ Test 4 passed
+
+Score: 4 / 4
+
+python3 test_tip.py
+=== dollars_to_float() ===
+✓ $1.00 -> 1.0
+✓ $15.00 -> 15.0
+✓ $100.00 -> 100.0
+✓ $12.50 -> 12.5
+
+=== percent_to_float() ===
+✓ 15% -> 0.15
+✓ 20% -> 0.20
+✓ 25% -> 0.25
+✓ 18% -> 0.18
+
+==============================
+Score: 8/8
+✓ All tests passed!

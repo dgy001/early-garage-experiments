@@ -1,0 +1,21 @@
+{
+  "connection": {
+    "name": "阿里云协作服务器",
+    "host": "100.64.0.1",
+    "port": 22,
+    "username": "dev",
+    "privateKeyPath": "~/.ssh/id_ed25519_collab",
+    "remotePath": "/home/project"
+  },
+  "collab": {
+    "localIdentity": "mac",
+    "partnerIdentity": "windows",
+    "localPaths": ["frontend/"],
+    "partnerPaths": ["backend/"],
+    "extraRules": "- 改完建议 git commit\n- 不要修改 node_modules/"
+  },
+  "server": {
+    "port": 8765,
+    "host": "127.0.0.1"
+  }
+}
