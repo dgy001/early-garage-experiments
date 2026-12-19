@@ -1,29 +1,28 @@
-# 🛠️ Early Garage Experiments (`早期成长实验场`)
+# Early Garage Experiments · 早期原型
 
-> **The messy, charming, slightly cursed early weekend projects that taught me how to build—from Grade 9 vocab drillers to my very first Jarvis prototype.**
->
-> *每个造轮子的人都从“略显粗糙但充满奇思妙想的周末小玩具”开始。这里是我的早期成长档案室：有初中英语背词神器、220V 班级电压积分制、零插件教师 Obsidian 体系，也有初版 Jarvis 雏形。*
+Eleven independent projects from different stages of learning. Some run as a single HTML file. Others are source snapshots with their own dependencies and platform requirements.
 
-Before multi-generation C++ game engines and persistent AI runtimes, there were single-file HTML experiments, school hacks, and quirky prototypes. Instead of hiding them, I curated them here in one honest archive.
+## Two starting points
 
----
+- Open [Class Power Credit](class-voltage-credit/index.html) locally to try a classroom scoring simulation in one file.
+- Browse [Teacher Brain](teacher-brain-v1/) in a Markdown editor to see an early note-taking structure.
 
-### 🗃️ Inside the Museum
+## Project index
 
-| Folder | What It Is | Vibe |
-| :--- | :--- | :--- |
-| [`teacher-brain-v1/`](./teacher-brain-v1) | Zero-plugin Obsidian teacher workflow vault + worked example | *"Knowledge management without plugin bloat"* |
-| [`qiyun-cloud-letter/`](./qiyun-cloud-letter) | Interactive admission welcome experience (`栖云入院礼`) | *"Turn a welcome letter into a playable web card"* |
-| [`class-voltage-credit/`](./class-voltage-credit) | `Class Power Credit` (20 Students · Max 220V) single-file simulator | *"Gamifying classroom points as electrical voltage"* |
-| [`baojizhu-en9/`](./baojizhu-en9) | **包记住的！** Grade 9 English mastery & TTS drill web app | *"Refusing to memorize vocab with paper flashcards"* |
-| [`gushiwen-battle/`](./gushiwen-battle) | **古诗文大作战** (React + static versions) | *"Turning classical poetry memorization into a boss fight"* |
-| [`jarvis-v1/`](./jarvis-v1) | My earliest `jarvis.py` assistant + philosophical `seeds/` | *"Before Project Eidos, there was a 100-line Python script"* |
-| [`collab-workspace-mac/`](./collab-workspace-mac) | Local web UI for Mac ↔ remote server AI dev sync | *"Over-engineering file uploads for fun"* |
-| [`deep-signal-below/`](./deep-signal-below) | **未明之地 · Below** atmospheric React/Motion prototype | *"Vibe-coding atmospheric UI motion"* |
-| [`unrendered-world/`](./unrendered-world) | **方向正在形成** DOM + WebGL motion sketch | *"Testing how far DOM + WebGL transitions can bend"* |
-| [`narrow-one-client/`](./narrow-one-client) | Lightweight browser game stock-client launcher | *"Weekend gaming utility"* |
-| [`cs50p-practice/`](./cs50p-practice) | CS50P problem sets & `Student_Performance_Analyzer` | *"Where the Python journey started"* |
+| Folder | Experiment |
+| --- | --- |
+| [`teacher-brain-v1/`](./teacher-brain-v1) | Zero-plugin Obsidian teacher workflow vault + worked example |
+| [`qiyun-cloud-letter/`](./qiyun-cloud-letter) | Interactive admission welcome experience (`栖云入院礼`) |
+| [`class-voltage-credit/`](./class-voltage-credit) | `Class Power Credit` (20 Students · Max 220V) single-file simulator |
+| [`baojizhu-en9/`](./baojizhu-en9) | **包记住的！** Grade 9 English mastery & TTS drill web app |
+| [`gushiwen-battle/`](./gushiwen-battle) | **古诗文大作战** (React + static versions) |
+| [`jarvis-v1/`](./jarvis-v1) | My earliest `jarvis.py` assistant + philosophical `seeds/` |
+| [`collab-workspace-mac/`](./collab-workspace-mac) | Local web UI for Mac ↔ remote server AI dev sync |
+| [`deep-signal-below/`](./deep-signal-below) | **未明之地 · Below** atmospheric React/Motion prototype |
+| [`unrendered-world/`](./unrendered-world) | **方向正在形成** DOM + WebGL motion sketch |
+| [`narrow-one-client/`](./narrow-one-client) | Lightweight browser game stock-client launcher |
+| [`cs50p-practice/`](./cs50p-practice) | CS50P problem sets & `Student_Performance_Analyzer` |
 
----
+## 使用说明
 
-*(Note: Personal diary logs, copyrighted textbook `.docx`/`.pdf` files, and real Tailscale/server IPs have been removed or replaced with documentation placeholders.)*
+每个目录独立保存，没有统一安装步骤。建议先阅读对应目录的入口和依赖说明。旧版协作、远程连接与个人助手脚本仅作历史参考，运行前请检查配置。请勿把真实账号、日记、课堂记录或上传目录提交到仓库。
